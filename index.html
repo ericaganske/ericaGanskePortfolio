@@ -80,7 +80,7 @@
   /* ---------- HERO / ABOUT ---------- */
   .hero { padding-top: 49px; padding-bottom: 49px; }
   .hero .inner { display: flex; gap: 40px; align-items: center; justify-content: space-between; }
-  .intro { width: 696px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; }
+  .intro { width: 620px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; }
   .intro-label { display: flex; align-items: center; gap: 10px; }
   .intro-label .spark { color: var(--poppy); font-size: 17px; font-weight: 700; }
   .headline { font-size: 92px; line-height: 96px; letter-spacing: -5px; padding-bottom: 4px; }
@@ -94,14 +94,21 @@
   .interests .micro { margin-right: 4px; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  .collage { position: relative; width: 508px; height: 540px; flex-shrink: 0; }
+  .collage { position: relative; width: 508px; height: 540px; flex-shrink: 0; transform: scale(1.18); transform-origin: right center; margin: 50px 0; }
   .arch-fill { position: absolute; left: 69px; top: 37px; width: 365px; height: 451px; background: var(--pea); border-radius: 182.5px 182.5px 26px 26px; }
   .arch-line { position: absolute; left: 51px; top: 20px; width: 368px; height: 455px; border: 1.5px solid var(--ink); border-radius: 184px 184px 26px 26px; }
   .portrait {
     position: absolute; left: 80px; top: 55px; width: 336px; height: 420px; overflow: hidden;
-    border-radius: 168px 168px 26px 26px; background: var(--poppy);
+    border-radius: 168px 168px 26px 26px; background: var(--poppy); z-index: 0;
   }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+  .portrait img, .fig img { position: relative; z-index: 1; }
+  .fig .index { z-index: 2; }
+  /* Color overlay on the portrait: raise or lower the alpha values to adjust */
+  .portrait::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(180deg, rgba(216,86,14,0.04) 0%, rgba(216,86,14,0.20) 100%);
+  }
   .portrait .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--cream); font-weight: 700; font-size: 12px; letter-spacing: 1px; padding: 40px; }
   .star {
     position: absolute; left: 377px; top: 45px; width: 93px; height: 93px;
@@ -122,7 +129,7 @@
   .caption-l, .caption-r { position: absolute; top: 507px; font-weight: 700; font-size: 9px; letter-spacing: 1.5px; }
   .caption-l { left: 81px; } .caption-r { left: 378px; }
 
-    .scallop {
+  .scallop {
     height: 40px; width: 100%;
     background-color: var(--pink);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H240 V20 C200 20 180 36 120 36 C60 36 40 20 0 20 Z' fill='%23f6efe9'/%3E%3C/svg%3E");
@@ -179,7 +186,7 @@
   .card:nth-child(odd):hover { transform: translateY(-8px) rotate(-1.15deg); }
   .card[hidden] { display: none; }
   .card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 28px; }
-  .fig { position: relative; height: 182px; border-radius: 17px; overflow: hidden; flex-shrink: 0; }
+  .fig { position: relative; height: 260px; border-radius: 17px; overflow: hidden; flex-shrink: 0; }
   .card.wide .fig { width: 530px; height: 312px; }
   .fig img { width: 100%; height: 100%; object-fit: cover; }
   .fig .ph {
@@ -200,7 +207,7 @@
   }
   .card h3 { margin: 0; font-size: 32px; line-height: 37px; letter-spacing: -0.9px; }
   .card.wide h3 { font-size: 42px; line-height: 47px; }
-  .soar { margin: 0; display: grid; grid-template-columns: minmax(75px, max-content) 1fr; gap: 6px 11px; font-size: 13px; line-height: 19px; }
+  .soar { margin: 0; display: grid; grid-template-columns: minmax(75px, 140px) 1fr; gap: 6px 11px; font-size: 13px; line-height: 19px; }
   .soar dt { font-weight: 700; }
   .soar dd { margin: 0; }
   .kw { font-weight: 700; background: linear-gradient(transparent 60%, rgba(239,206,123,.75) 60%); }
@@ -268,7 +275,7 @@
   @media (max-width: 1200px) {
     :root { --pad-x: 48px; }
     .hero .inner { flex-direction: column; align-items: flex-start; }
-    .collage { align-self: center; }
+    .collage { align-self: center; transform: scale(1.1); transform-origin: top center; margin: 0 0 60px; }
     .skill-grid { grid-template-columns: repeat(2, 1fr); }
     .card.wide { flex-direction: column; align-items: stretch; }
     .card.wide .fig { width: 100%; height: 260px; }
@@ -286,7 +293,7 @@
     .skills h2, .resume h2 { font-size: 44px; line-height: 50px; }
     .work h2, .reflection h2 { font-size: 48px; line-height: 54px; }
     .skill-grid { grid-template-columns: 1fr; }
-    .collage { transform: scale(.68); transform-origin: top center; height: 380px; margin-bottom: -10px; }
+    .collage { transform: scale(.68); transform-origin: top center; height: 380px; margin: 0 0 -10px; }
     .nav .btn { display: none; }
     dialog { padding: 30px 24px; }
     dialog h2 { font-size: 38px; line-height: 44px; }
@@ -335,10 +342,10 @@
         <div class="background">
           <p class="school">University of St. Thomas · CS &amp; Data Science · Business minor</p>
           <p class="lede">I’m drawn to the space between what the data says and what people actually need. I’m looking for UX research and design roles where I can bring both into the room.</p>
-          <p class="more">Most researchers are at home either with users or with datasets. I’ve trained to work with both. I can moderate a 45-minute interview, find the themes across dozens of survey responses, and then build the Figma or p5.js prototype that tests whether we got it right. My business minor and three years leading fundraising for Kesem taught me the other half of the job: getting buy-in. That has meant presenting to technology leadership and helping raise $300,000 for kids affected by a parent’s cancer.</p>
+          <p class="more">Most researchers are at home either with users or with datasets. I’ve trained to work with both. I can moderate a 45-minute interview, find the themes across dozens of survey responses, and then design and build the prototype that tests whether we got it right. I care about what happens <em>after</em> launch, too: in my capstone, I designed a gallery the Office of Sustainability can run without writing a line of code. My business minor and three years leading fundraising for Kesem taught me that good ideas need buy-in and upkeep. That has meant presenting to technology leadership and helping raise $300,000 for kids affected by a parent’s cancer.</p>
           <div class="interests">
             <span class="micro">Interests</span>
-            <span class="chip">UX research</span><span class="chip">Civic &amp; sustainability tech</span><span class="chip">Data storytelling</span><span class="chip todo">+ a hobby</span>
+            <span class="chip">UX research</span><span class="chip">Civic &amp; sustainability tech</span><span class="chip">Data storytelling</span><span class="chip">Thrifting</span><span class="chip">Lake days</span>
           </div>
         </div>
         <div class="actions">
@@ -352,7 +359,7 @@
         <div class="arch-fill"></div>
         <div class="arch-line"></div>
         <div class="portrait">
-          <img src="assets/portfolioImage.png" alt="Portrait of Erica Ganske" onerror="this.remove()">
+          <img src="assets/portrait.png" alt="Portrait of Erica Ganske" onerror="this.remove()">
         </div>
         <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z" fill="#d8560e"/></svg>
         <svg class="sparkle-cream" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C53 37 63 47 100 50 C63 53 53 63 50 100 C47 63 37 53 0 50 C37 47 47 37 50 0Z" fill="#f6efe9"/></svg>
@@ -434,21 +441,22 @@
       <!-- FIG 01 · CAPSTONE -->
       <article class="card wide" data-cat="cs">
         <div class="fig" style="background:#6777b6">
-          <img src="assets/fig-capstone.png" alt="Senior capstone project screenshot" onerror="this.remove()">
-          <p class="ph" style="color:#f6efe9">ADD FIGURE<br>assets/fig-capstone.png</p>
+          <img src="assets/fig-capstone.jpg" alt="Screenshots of the Sustainability Games Gallery and Capstone Student Projects gallery" onerror="this.remove()">
+          <p class="ph" style="color:#f6efe9">ADD FIGURE<br>assets/fig-capstone.jpg</p>
           <span class="index">FIG. 01</span>
         </div>
         <div class="summary">
-          <div class="meta"><span class="cat"><span class="dot cs"></span>CS</span><span class="ctx-line">CISC480 Senior Capstone · Fall 2026</span></div>
-          <h3 class="display"><span class="todo">Capstone project title</span></h3>
+          <div class="meta"><span class="cat"><span class="dot cs"></span>CS</span><span class="ctx-line">CISC480 Senior Capstone · Fall 2026 · Team of 3 · Client: UST Office of Sustainability</span></div>
+          <h3 class="display">Sustainability Games Gallery</h3>
           <dl class="soar">
-            <dt>Situation</dt><dd><span class="todo">What problem did the project address, and for whom? Work in a <span class="kw">keyword</span>.</span></dd>
-            <dt>Obstacle</dt><dd><span class="todo">What made it hard: scope, technical constraints, team coordination?</span></dd>
-            <dt>Action</dt><dd><span class="todo">What the team built and the tech stack you used.</span></dd>
-            <dt>Result</dt><dd><span class="todo">What shipped, plus demo feedback or evaluation results.</span></dd>
+            <dt>Situation</dt><dd>The Office of Sustainability shows off games students create about sustainability, but its existing gallery wasn’t <span class="kw">scalable</span>. Every new game meant manual edits, and the collection was hard to organize and browse.</dd>
+            <dt>Obstacle</dt><dd>The people managing the gallery aren’t developers. It had to let them add and approve games without touching code, as a free <span class="kw">static site</span> with no backend.</dd>
+            <dt>Action</dt><dd>I led the team’s design work, creating the initial <span class="kw">Figma</span> designs that set each gallery’s structure, browsing flow and visual direction. We built it in HTML, CSS and object-oriented <span class="kw">JavaScript</span>, with search, semester filters and a page for each game. I redesigned browsing for Demo 2, helped debug and plan backend logistics, and built the submission pipeline with <span class="kw">GitHub Actions</span>.</dd>
+            <dt>Result</dt><dd>The gallery is live, and adding a game now takes one form submission and one approval click. I also designed a second gallery for student capstone projects across the university, which runs on the same <span class="kw">automation</span>.</dd>
           </dl>
-          <p class="contrib"><strong>My contribution:</strong> <span class="todo">your specific role on the team</span></p>
-          <div class="keywords"><span class="k todo">keyword</span><span class="k todo">keyword</span><span class="k todo">keyword</span></div>
+          <p class="contrib"><strong>My contribution:</strong> I led the Figma design for both galleries, redesigned browsing for Demo 2, built the submission and approval automation, and helped with debugging and backend planning.</p>
+          <p class="contrib"><strong>Live:</strong> <a href="https://ericaganske.github.io/capstoneGameGallery/index.html" target="_blank" rel="noopener">Games Gallery ↗</a> · <a href="https://kristhild.github.io/capstoneStudentProjects/index.html" target="_blank" rel="noopener">Student Projects Gallery ↗</a></p>
+          <div class="keywords"><span class="k">Figma</span><span class="k">Scalable</span><span class="k">Static site</span><span class="k">JavaScript</span><span class="k">GitHub Actions</span><span class="k">Automation</span></div>
         </div>
       </article>
 
@@ -475,8 +483,8 @@
       <!-- FIG 03 · AMERIPRISE -->
       <article class="card" data-cat="inter">
         <div class="fig" style="background:#efce7b">
-          <img src="assets/fig-ameriprise.png" alt="Diagram of the research resource hub structure" onerror="this.remove()">
-          <p class="ph">ADD FIGURE<br>assets/fig-ameriprise.png</p>
+          <img src="assets/fig-ameriprise.jpg" alt="Erica standing by the Ameriprise Financial sign at the Minneapolis headquarters" onerror="this.remove()">
+          <p class="ph">ADD FIGURE<br>assets/fig-ameriprise.jpg</p>
           <span class="index">FIG. 03</span>
         </div>
         <div class="summary">
@@ -495,8 +503,8 @@
       <!-- FIG 04 · KESEM -->
       <article class="card" data-cat="beyond">
         <div class="fig" style="background:#f8caba">
-          <img src="assets/fig-kesem.png" alt="Kesem campaign graphic" onerror="this.remove()">
-          <p class="ph">ADD FIGURE<br>assets/fig-kesem.png</p>
+          <img src="assets/fig-kesem.jpg" alt="Kesem campers and counselors covered in paint after a camp color war" onerror="this.remove()">
+          <p class="ph">ADD FIGURE<br>assets/fig-kesem.jpg</p>
           <span class="index">FIG. 04</span>
         </div>
         <div class="summary">
@@ -514,21 +522,21 @@
       </article>
 
       <!-- FIG 05 · FAILURE STORY -->
-      <article class="card" data-cat="beyond">
+      <article class="card" data-cat="cs">
         <div class="fig" style="background:#d3c2cd">
-          <img src="assets/fig-failure.png" alt="Failure story figure" onerror="this.remove()">
+          <img src="assets/fig-failure.png" alt="Diagram of the original spreadsheet pipeline versus the new submission form" onerror="this.remove()">
           <p class="ph">ADD FIGURE<br>assets/fig-failure.png</p>
           <span class="index">FIG. 05</span>
         </div>
         <div class="summary">
-          <div class="meta"><span class="cat"><span class="dot beyond"></span>Beyond CS</span><span class="ctx-line">Failure → learning → change</span></div>
-          <h3 class="display"><span class="todo">A failure-to-learning story</span></h3>
+          <div class="meta"><span class="cat"><span class="dot cs"></span>CS</span><span class="ctx-line">Failure → learning → change · Capstone · Nov 2026</span></div>
+          <h3 class="display">Rebuilding a pipeline we’d already built</h3>
           <dl class="soar">
-            <dt>Context</dt><dd><span class="todo">What you were trying to do. Include a <span class="kw">keyword</span>.</span></dd>
-            <dt>What went wrong</dt><dd><span class="todo">What didn’t go as well as you hoped, and your part in it.</span></dd>
-            <dt>What changed</dt><dd><span class="todo">What you learned, and a later example of you doing it differently.</span></dd>
+            <dt>What we were trying to do</dt><dd>Students needed to submit games without anyone editing code. Our first approach was a <span class="kw">GitHub Actions</span> workflow that pulled a OneDrive spreadsheet of submissions, exported as a CSV, every hour and published it to the gallery.</dd>
+            <dt>What didn’t go as hoped</dt><dd>We revised it twice, but the problems were built into the approach. One badly formatted row could break the whole gallery, the spreadsheet link was a <span class="kw">security</span> weak point, and automating it meant juggling <span class="kw">permissions</span> between GitHub and OneDrive. We had designed for the case where everything goes right.</dd>
+            <dt>What we learned and do differently now</dt><dd>We replaced it with a GitHub Issue form, where each submission is reviewed on its own and nothing goes live until an admin approves it. We learned that throwing out fundamentally flawed work is part of good <span class="kw">iteration</span>. Now I start by asking what happens when the input is wrong, and who can change what: design for the person who does the unexpected thing.</dd>
           </dl>
-          <div class="keywords"><span class="k">Iteration</span><span class="k">Reflective practice</span></div>
+          <div class="keywords"><span class="k">GitHub Actions</span><span class="k">Security</span><span class="k">Permissions</span><span class="k">Iteration</span></div>
         </div>
       </article>
 
@@ -567,8 +575,8 @@
   <div class="inner">
     <div class="refl-intro">
       <p class="label">05 / Reflection</p>
-      <h2 class="display">Start with a question.</h2>
-      <p>What changes when I treat an assumption as something to test, not something to defend?</p>
+      <h2 class="display">Technology that lasts.</h2>
+      <p>What does it take to build technology that keeps working after the builders walk away?</p>
       <button class="btn butter" type="button" id="open-reflection">Read the reflection ↗</button>
     </div>
     <svg class="orbit" viewBox="0 0 265 214" aria-hidden="true">
@@ -605,13 +613,12 @@
     <p class="micro">Field notes  /  Reflection</p>
     <button class="btn" type="button" id="close-reflection">Close ×</button>
   </div>
-  <h2 id="dlg-title" class="display">Start with a question.</h2>
+  <h2 id="dlg-title" class="display">Technology that lasts.</h2>
   <div class="hair"></div>
-  <p>A dataset can show where something is happening without telling me why. A conversation can explain one person’s experience without showing how common it is. I want to use both and pay attention to where they disagree.</p>
-  <p>Before I settle on a direction, I want to name the assumption behind it and ask what evidence would change my mind. That question makes feedback easier to act on: I’m testing a decision, not defending the work that went into it.</p>
-  <p>The habit I want to carry forward is simple: write down the question before making the thing, and leave room for the answer to surprise me.</p>
-  <!-- Replace USERNAME/REPO with your GitHub repository path -->
-  <a class="btn dark" href="https://github.com/USERNAME/REPO#readme" target="_blank" rel="noopener">Read the full reflection ↗</a>
+  <p>For as long as I can remember, I’ve been the translator between technology and my grandparents. Those moments taught me early that when people struggle with technology, the problem usually isn’t them; it’s the design.</p>
+  <p>Technology also fails when it can’t be kept up: a tool that works perfectly until the one person who understood it moves on. I want to build tools that real people can use and keep using without needing an expert.</p>
+  <p>Computer science gives me the ability to build; business gives me the discipline to build something worth maintaining.</p>
+  <a class="btn dark" href="https://github.com/ericaganske/ericaGanskePortfolio#readme" target="_blank" rel="noopener">Read the full reflection ↗</a>
 </dialog>
 
 <script>
