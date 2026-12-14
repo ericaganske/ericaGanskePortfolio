@@ -2,7 +2,7 @@
 
 **Live site:** https://ericaganske.github.io/ericaGanskePortfolio/
 
-CISC480 Senior Capstone · Fall 2026 · University of St. Thomas
+CISC480-D01 Senior Capstone · Fall 2026 · University of St. Thomas
 
 ---
 
@@ -28,7 +28,7 @@ Together, these lenses changed how I see technology. When I started at St. Thoma
 
 ### Growth through my work
 
-My **senior capstone** is where these lenses came together most clearly. Our team of three built the Sustainability Games Gallery for the St. Thomas Office of Sustainability. They did not have a current gallery: adding a game meant another link floating in the abyss. I led the early design work in Figma for both this gallery and a second gallery for student capstone projects. The most important requirement wasn't technical. The people managing the gallery aren't developers, so the system had to let them add and approve games without touching code. Designing around the people who would maintain the site, not just the people who would visit it, shaped every decision we made.
+My **senior capstone** is where these lenses came together most clearly. Our team of three built the Sustainability Games Gallery for the St. Thomas Office of Sustainability. They did not have a current scallable gallery. I led the early design work in Figma for both this gallery and a second gallery for student capstone projects. The most important requirement wasn't technical. The people managing the gallery aren't developers, so the system had to let them add and approve games without touching code. Designing around the people who would maintain the site, not just the people who would visit it, shaped every decision we made.
 
 My **internship at Ameriprise Financial** taught me to see maintenance problems as business problems. I noticed my team had no central place for its research resources, which meant people were recreating work or losing time searching for it. I led seven interviews with colleagues to understand the problem, then designed a SharePoint hub organizing more than 40 templates and guides by tool, research phase, and operations, and presented it to technology leadership. Nobody assigned that project. I learned that identifying an operational gap and making a clear case for fixing it is as valuable as the solution itself.
 
@@ -49,11 +49,3 @@ St. Thomas prepared me to keep working on this problem by teaching me to combine
 After graduation, I plan to pursue a full-time role in UX research and design, where I can be the person asking not only whether a product works for its users today, but whether it will keep working for them and for the team that maintains it. My experiences also prepare me for the questions I'll face in interviews. When someone asks about a time I took initiative, designed around a difficult constraint, or learned from failure, I have real examples. The common thread is the same lesson my grandparents taught me: technology does the most good when it's built for the people who have to live with it.
 
 ---
-
-## Repository contents
-
-| File | Purpose |
-|---|---|
-| `index.html` | The portfolio site (About, Skills, Projects & Experiences, Résumé, Reflection) |
-| `Ganske_Erica_Resume.pdf` | Résumé, linked from the site |
-| `assets/` | Photo and project figures: `portrait.png`, `fig-capstone.jpg`, `fig-greenstep.png`, `fig-ameriprise.jpg`, `fig-kesem.jpg`, `fig-failure.png` |
